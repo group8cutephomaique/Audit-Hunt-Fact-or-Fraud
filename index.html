@@ -1,4 +1,15 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5b4a8f">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Audit Hunt"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-adapter.js"></script>
+</head><body>
 <title>Audit Hunt</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -432,6 +443,30 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
   .reg,.grid2,.policy{grid-template-columns:minmax(0,1fr)}
   .stcards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 }
+/* Bảng tuỳ chọn: nhạc nền + xoay màn hình */
+.setp{position:absolute;top:calc(100% + 6px);right:max(12px,env(safe-area-inset-right,0px));z-index:30;width:min(300px,calc(100% - 24px));background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px 14px;box-shadow:0 6px 0 var(--ink);display:grid;gap:12px}
+.setp .sg{display:grid;gap:6px}.setp .sg>b{font-size:14px}
+.setp small{color:#6d6585;font-size:12.5px;line-height:1.35}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-weight:800;font-size:14px;border:0;background:#fff;color:var(--ink);padding:8px 6px;cursor:pointer;min-height:40px}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:#ffd3e4;color:#a3245c}
+.seg button:focus-visible{outline:3px solid #7c5cff;outline-offset:-3px}
+/* Dòng thưởng voucher ở đầu */
+.reward{display:flex;align-items:center;gap:10px;margin:0 auto 14px;max-width:34em;background:#fff6d6;border:3px solid var(--ink);border-radius:16px;padding:8px 14px;font-weight:700;font-size:clamp(14px,2vw,16px);text-align:left;color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.reward svg{width:34px;height:34px;flex:none}
+.reward b{color:#a3245c}
+.board .reward{max-width:none;margin:0 0 14px}
+.oripick{display:flex;flex-direction:column;align-items:center;gap:6px;margin:16px auto 0;width:min(260px,100%)}
+.oripick small{color:var(--ink);background:rgba(255,250,246,.92);border-radius:999px;padding:1px 10px;font-weight:800}.oripick .seg{width:100%;background:#fff}
+/* Chế độ ngang trên máy không tự khoá xoay được (iPhone): xoay cả trang 90° */
+html.rot,html.rot body{overflow:hidden}
+html.rot body{position:fixed;top:0;left:0;width:100vh;width:100dvh;height:100vw;min-height:0;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+html.rot #rotscr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+html.rot .splash{min-height:calc(100vw - 70px)}
+html.rot .mapwrap{max-height:62vw}
+html.rot .nb{max-height:calc(100vw - 32px)}
+html.rot .wall{height:min(62vw,560px)}
 @media(max-width:600px){
   .opts,.pair,.rec{grid-template-columns:minmax(0,1fr)}
   .qcard{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px}
@@ -440,6 +475,22 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
   .mapwrap{aspect-ratio:4/5;max-height:none}
   .stn .pin{width:46px;height:46px;font-size:19px}
   .stn .lb{font-size:12.5px}
+  .scene{width:100%;min-height:0;aspect-ratio:16/7}
+  .rec .book{scroll-margin-top:64px}
+  .mroute{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px;position:relative}
+  .mroute::before{content:"";position:absolute;left:28px;top:20px;bottom:20px;border-left:4px dashed var(--pink2)}
+  .mroute .stn{position:relative;transform:none;width:100%;flex-direction:row;align-items:center;gap:12px;text-align:left}
+  .mroute .stn .pin{width:58px;height:58px;font-size:22px;flex:none}
+  .mroute .stn .lb{flex:1;text-align:left;font-size:14.5px;padding:8px 12px}
+  .mroute .stn.cur .lb{border-color:var(--rose);box-shadow:0 3px 0 var(--rose)}
+  .mroute .go{flex:none;background:var(--rose);color:#fff;font-weight:800;border-radius:999px;padding:6px 12px;border:2px solid var(--ink)}
+  .mroute .stn:disabled .lb{opacity:.75}
+  .brand{font-size:0;gap:0}
+  .hud{flex-wrap:nowrap;gap:5px}
+  header.top{flex-wrap:nowrap;gap:8px}
+  header.top .chip.tog{font-size:0;gap:4px}
+  header.top .chip.tog b{font-size:12px}
+  #tset span{display:none}
   .faces button{font-size:11px}.faces button svg{width:34px;height:34px}
   .scale button{font-size:11px}
   .br{grid-template-columns:96px minmax(0,1fr) 38px}
@@ -460,12 +511,16 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
     <span class="chip star" id="hsc" hidden title="Sao đã thu thập"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#ffd36e" stroke="#3a2f5b" stroke-width="3" stroke-linejoin="round"/></svg><b id="score">0</b></span>
     <button class="chip tog mus" id="tmus" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/></svg>Nhạc <b>Bật</b></button>
     <button class="chip tog fx" id="tfx" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z" fill="currentColor"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" fill="currentColor"/></svg>Hiệu ứng <b>Bật</b></button>
-    <button class="chip pick" id="tpick" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 10v6M9.5 13.5L12 16l2.5-2.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>Chọn nhạc</span></button>
+    <button class="chip pick" id="tset" type="button" aria-label="Tuỳ chọn" title="Tuỳ chọn" aria-expanded="false" aria-controls="setp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Tuỳ chọn</span></button>
     <input type="file" id="mfile" accept="audio/*" hidden>
+  </div>
+  <div class="setp" id="setp" hidden role="dialog" aria-label="Tuỳ chọn">
+    <div class="sg"><b>Nhạc nền</b><div class="seg" id="msrc"><button type="button" data-v="def">Mặc định</button><button type="button" data-v="mine">Nhạc của bạn</button></div><small id="mname">Nhạc nhẹ có sẵn của game.</small></div>
+    <div class="sg" id="orig" hidden><b>Màn hình</b><div class="seg" id="oseg"><button type="button" data-v="p">Dọc</button><button type="button" data-v="l">Ngang</button></div></div>
   </div>
 </header>
 <main id="view"></main>
-<footer class="sitefoot gut"><span>Audit Hunt: Fact or Fraud · làm bởi <b>Group 8 cutephomaique</b></span><nav><button type="button" id="fgopy">Góc góp ý</button><button type="button" class="lk" id="fadm">Quản lý</button></nav></footer>
+<footer class="sitefoot gut"><span>Audit Hunt: Fact or Fraud · created by <b>Group 8 cutephomaique</b></span><nav><button type="button" id="fgopy">Góc góp ý</button><button type="button" class="lk" id="fadm">Quản lý</button></nav></footer>
 <div class="stamp" id="stamp" aria-hidden="true"></div>
 <div class="jail" id="jail" aria-hidden="true"><div class="cell"><div class="face" id="jface"></div><div class="bars"></div><div class="sign">Sai rồi!</div></div></div>
 <canvas id="fw" hidden aria-hidden="true"></canvas>
