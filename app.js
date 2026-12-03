@@ -815,13 +815,13 @@ function vLock(next){if(window.AHFB)return vLockWeb(next);view.innerHTML=`<div c
   const go2=async()=>{let h='';try{h=await sha($('#pw').value)}catch(_){}
     if(h===A.ADMIN_HASH){ADMIN_OK=true;try{sessionStorage.setItem('ah1-adm',h)}catch(_){}next()}else{$('#lm').textContent='Sai mật khẩu.';$('#pw').value='';bad()}};
   $('#pwb').onclick=go2;$('#pw').onkeydown=e=>{if(e.key==='Enter')go2()};$('#pw').focus()}
-function vLockWeb(next){view.innerHTML=`<div class="stage gut" style="grid-template-columns:minmax(0,1fr)"><section class="board" id="board"><div class="lock-card"><div style="width:84px;margin:0 auto">${ICON.lock}</div><h2>Khu vực quản lý</h2><p>Dành cho thành viên quản lý của nhóm. Đăng nhập bằng tài khoản Google đã được thêm vào danh sách quản lý.</p>
+function vLockWeb(next){view.innerHTML=`<div class="stage gut" style="grid-template-columns:minmax(0,1fr)"><section class="board" id="board"><div class="lock-card"><div style="width:84px;margin:0 auto">${ICON.lock}</div><h2>Khu vực quản lý</h2><p>Dành cho 8 thành viên nhóm. Đăng nhập bằng tài khoản Google đã được thêm vào danh sách quản lý.</p>
   <div class="row" style="justify-content:center"><button class="btn main" id="gsi" type="button">Đăng nhập bằng Google</button></div><p class="muted" id="lm" style="font-weight:700;min-height:1.4em"></p></div></section></div>`;
   back($('#board'),toGame);
   window.AHFB.currentEmail().then(e=>{if(e&&$('#lm'))$('#lm').textContent='Đang đăng nhập: '+e+' (chưa có quyền quản lý).'});
   $('#gsi').onclick=async()=>{$('#lm').textContent='Đang mở cửa sổ đăng nhập…';
     try{const r=await window.AHFB.adminSignIn();if(r==='ok'){$('#lm').textContent='Đăng nhập thành công, đang tải dữ liệu…';location.hash='admin';location.reload()}
-      else $('#lm').textContent='Tài khoản này chưa có trong danh sách người quản lý.'}
+      else $('#lm').textContent='Tài khoản này chưa có trong danh sách 8 người quản lý.'}
     catch(e){$('#lm').textContent=e&&e.code==='auth/popup-closed-by-user'?'Bạn đã đóng cửa sổ đăng nhập.':'Không đăng nhập được ('+(e&&e.code||'lỗi')+').'}}}
 function adminRows(cb){if(DB){if(unsubA)return cb();const t=setTimeout(()=>{ROWS=ROWS||[];cb()},10000);unsubA=DB.collection('responses').onSnapshot(s=>{clearTimeout(t);ROWS=[];s.docs.forEach(d=>{if(d.id==='_admin'){if(!ADM)ADM=JSON.parse(JSON.stringify(d.data()||{}));return}Object.values((d.data()||{}).runs||{}).forEach(r=>{if(r&&r.pid)ROWS.push(Object.assign({_doc:d.id},r))})});if(location.hash==='#admin')cb()},e=>{clearTimeout(t);ROWS=[];cb(e)})}
   else{ROWS=Object.values(LS.get(ALL)||{});ADM=ADM||LS.get(ADMK);cb()}}
